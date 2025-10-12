@@ -30,7 +30,7 @@ tools/install-rust-dependencies dev
 # WASM
 if isTargetSpecified "wasm"; then
   echo "#### Installing WASM environment ... ####"
-  tools/install-wasm-dependencies
+  tools/install-wasm-dependencies      # szh
 fi
 
 # Android

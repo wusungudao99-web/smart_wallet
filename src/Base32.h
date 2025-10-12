@@ -26,7 +26,6 @@ inline bool decode(const std::string& encoded_in, Data& decoded_out, const char*
     return false;
 }
 
-
 /// Encode bytes in Data to Base32 string
 /// alphabet: Optional alphabet, if missing, default ALPHABET_RFC4648
 inline std::string encode(const Data &val, const char *alphabet = nullptr, bool padding = false) {

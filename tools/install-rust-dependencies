@@ -26,6 +26,6 @@ rustup target add wasm32-unknown-emscripten
 cargo install cbindgen --locked
 
 if [[ "$1" == "dev" ]]; then
-  rustup component add llvm-tools-preview clippy rustfmt
-  cargo install cargo-llvm-cov --locked
+  rustup component add llvm-tools-preview clippy rustfmt   # szh 去除以避免重複安裝
+  cargo install cargo-llvm-cov --locked    # szh 去除以避免重複安裝
 fi

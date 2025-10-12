@@ -1,5 +1,9 @@
 #!/bin/bash
 
+export ANDROID_HOME=/d/linix/Android/SDK         # szh
+export ANDROID_SDK_HOME="$ANDROID_HOME"     # szh
+export ANDROID_NDK_HOME="ANDROID_SDK_HOME/ndk"  # szh
+
 export NDK_API_LEVEL=28
 
 find_android_ndk() {

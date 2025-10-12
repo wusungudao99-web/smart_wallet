@@ -53,9 +53,9 @@ function download_protobuf() {
     tar xzf protobuf-java-$PROTOBUF_VERSION.tar.gz
 }
 
-download_gtest
-download_libcheck
-download_nolhmann_json
-download_protobuf
+download_gtest  // szh
+download_libcheck // szh
+download_nolhmann_json  // szh
+download_protobuf //szh
 
 echo "done."

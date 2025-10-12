@@ -73,6 +73,9 @@ if (ANDROID OR IOS_PLATFORM OR TW_COMPILE_WASM OR TW_COMPILE_JAVA OR FLUTTER)
     set(TW_BUILD_EXAMPLES OFF)
 endif()
 
+#set(TW_UNIT_TESTS ON)       # szh 替換成 ON 以嘗試測試
+#set(TW_BUILD_EXAMPLES ON)   # szh 替換成 ON 以嘗試測試
+
 if (TW_UNIT_TESTS)
     message(STATUS "Native unit tests activated")
 else()

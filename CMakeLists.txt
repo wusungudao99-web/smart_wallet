@@ -6,9 +6,9 @@ cmake_minimum_required(VERSION 3.18 FATAL_ERROR)
 
 project(TrustWalletCore)
 
-if (NOT ("${CMAKE_CXX_COMPILER_ID}" MATCHES "Clang"))
-    message(FATAL_ERROR "You should use clang compiler")
-endif ()
+#if (NOT ("${CMAKE_CXX_COMPILER_ID}" MATCHES "Clang"))
+#    message(FATAL_ERROR "You should use clang compiler")
+#endif ()
 
 if ("$ENV{PREFIX}" STREQUAL "")
     set(PREFIX "${CMAKE_SOURCE_DIR}/build/local")

@@ -4,14 +4,31 @@
 # Prerequisite: workspace with dependencies installed, see bootstrap.sh
 
 # Fail if any commands fails
-set -e
+set -e -x
 
 echo "#### Generating files... ####"
-tools/generate-files native
+#tools/generate-files native
 
 echo "#### Building... ####"
-cmake -H. -Bbuild -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+cmake \
+        -D CMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
+        -D ANDROID_ABI="arm64-v8a" \
+        -D ANDROID_NDK="$ANDROID_NDK_HOME" \
+        -D ANDROID_PLATFORM="android-21" \
+        -D CMAKE_BUILD_TYPE=Debug \
+        -DTW_UNIT_TESTS=ON \
+        -DTW_UNITY_BUILD=OFF \
+        -DCMAKE_PREFIX_PATH="/usr/include" \
+        -S. -Bbuild
+        # szh 替換原來的cmake語句
+        # 可能需要根据 wallet-core 的要求调整 ANDROID_ABI 和 ANDROID_PLATFORM
+        # ANDROID_PLATFORM 至少应该是项目支持的 minSdkVersion
+        # szh UNITY_BUILD 導致路徑拼接異常，替換成 OFF 以嘗試測試
+        # -S . -B build 指定build和源文件路徑
+
+#cmake -H. -Bbuild -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 make -Cbuild -j12 tests TrezorCryptoTests
+#make -j12 tests TrezorCryptoTests
 
 if [ -x "$(command -v clang-tidy)" ]; then
     echo "#### Linting... ####"

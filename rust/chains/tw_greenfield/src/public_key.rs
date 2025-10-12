@@ -36,7 +36,7 @@ impl CosmosPublicKey for GreenfieldPublicKey {
         _params: Option<PublicKeyParams>,
     ) -> KeyPairResult<Self> {
         let public_key = private_key
-            .get_public_key_by_type(tw::PublicKeyType::Secp256k1)?
+            .get_public_key_by_type(tw::::Secp256k1)?
             .to_secp256k1()
             .ok_or(KeyPairError::InvalidPublicKey)?
             .clone();
