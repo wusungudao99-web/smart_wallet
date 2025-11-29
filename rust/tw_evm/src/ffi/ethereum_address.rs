@@ -18,7 +18,7 @@ use tw_misc::try_or_else;
 /// \return the checksummed address.
 #[tw_ffi(ty = static_function, class = TWEthereum, name = AddressChecksummed)]
 #[no_mangle]
-pub unsafe extern "C" fn tw_ethereum_address_checksummed(
+pub unsafe  fn tw_ethereum_address_checksummed(
     address: Nonnull<TWString>,
 ) -> NullableMut<TWString> {
     let address = try_or_else!(TWString::from_ptr_as_ref(address), std::ptr::null_mut);
